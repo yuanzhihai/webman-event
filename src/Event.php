@@ -29,7 +29,7 @@ class Event implements Bootstrap
             if (isset($eventsList['listener']) && !empty($eventsList['listener'])) {
                 foreach ($eventsList['listener'] as $event => $listener) {
                     if (is_string($listener)) {
-                        $listener = implode(',', $listener);
+                        $listener = explode(',', $listener);
                     }
                     foreach ($listener as $l) {
                         static::$instance->listen($event, $l);
